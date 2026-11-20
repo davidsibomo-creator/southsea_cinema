@@ -25,6 +25,7 @@ class SouthseaCinemaApp extends StatelessWidget {
       
         ),
         appBarTheme: const AppBarTheme(
+          centerTitle: true,
           backgroundColor: cinemaSurface,
           foregroundColor: cinemaFontWhite,
           elevation: 0,

@@ -15,6 +15,10 @@ class PrimaryButton extends StatelessWidget {
  Widget build(BuildContext context) {
   return ElevatedButton(
     style: ElevatedButton.styleFrom(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.zero
+      ),
+   
       backgroundColor: cinemaBrand,
       foregroundColor: cinemaFontWhite,
     ),

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/Models/Movies.dart';
+import 'package:southsea_cinema/screens/order_screen.dart';
+import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/widgets/pimary_button.dart';
+import 'package:southsea_cinema/screens/order_screen.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -76,6 +79,14 @@ class MovieCard extends StatelessWidget {
                 PrimaryButton(
                   label: 'Book',
                   onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return OrderScreen(movie: movie);
+                        }
+                        ),
+                    );
                     print('Book button pressed for ${movie.title}');
                   },
   
