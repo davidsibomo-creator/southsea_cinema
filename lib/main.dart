@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/screens/basket_screen.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/screens/menu_screens.dart';
@@ -21,12 +22,19 @@ class SouthseaCinemaApp extends StatelessWidget {
           seedColor: cinemaBrand,
           primary: cinemaBrand,
           surface: cinemaSurface,
+      
         ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: cinemaSurface,
+          foregroundColor: cinemaFontWhite,
+          elevation: 0,
+        )
       ),
       initialRoute: '/',
       routes: {
-        '/': (context) => const HomeView(),
+        '/': (context) => const MenuScreen(),
         '/listing': (context) => const MovieListing(),
+        '/basket': (context) => const BasketScreen(),
       },
     );
   }

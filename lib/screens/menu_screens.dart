@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/Models/Movies.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
+import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/widgets/basket_button.dart';
+import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
 class MenuScreen extends StatelessWidget { 
   const MenuScreen({super.key});
@@ -13,11 +16,14 @@ class MenuScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Movie Menu'),
+        title: const Text(appTitle, style: cinemaHeaderStyle),
+        actions: const [BasketButton()],
+         iconTheme: const IconThemeData(color: cinemaBrand),
       ),
+      drawer: const NavDrawer(),
       body: ListView.builder(
         itemCount: movies.length,
-        itemBuilder: (context, index) {
+        itemBuilder: (BuildContext context, int index) {
           return MovieCard(movie: movies[index]);
         },
       ),
